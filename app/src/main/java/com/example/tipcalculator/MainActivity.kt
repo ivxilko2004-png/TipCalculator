@@ -76,6 +76,22 @@ fun TipCalculatorScreen() {
             valueRange = 0f..25f,
             steps = 24
         )
+
+        Spacer(Modifier.height(12.dp))
+
+        Text("Скидка:")
+        Row(modifier = Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            listOf(3, 5, 7, 10).forEach { percent ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(
+                        selected = discount == percent,
+                        onClick = {},
+                        enabled = false
+                    )
+                    Text("$percent%")
+                }
+            }
+        }
     }
 }
 
