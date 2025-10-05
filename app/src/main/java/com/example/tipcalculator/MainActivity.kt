@@ -48,6 +48,25 @@ fun TipCalculatorScreen() {
     val discountedBill = billValue - discountAmount
     val tipAmount = discountedBill * tipPercent / 100.0
     val total = discountedBill + tipAmount
+
+    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+
+        OutlinedTextField(
+            value = bill,
+            onValueChange = { bill = it },
+            label = { Text("Сумма заказа") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(Modifier.height(8.dp))
+
+        OutlinedTextField(
+            value = dishes,
+            onValueChange = { dishes = it },
+            label = { Text("Количество блюд") },
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
 }
 
 @Preview(showBackground = true)
