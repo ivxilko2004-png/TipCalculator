@@ -66,6 +66,16 @@ fun TipCalculatorScreen() {
             label = { Text("Количество блюд") },
             modifier = Modifier.fillMaxWidth()
         )
+
+        Spacer(Modifier.height(16.dp))
+
+        Text("Чаевые: $tipPercent%")
+        Slider(
+            value = tip,
+            onValueChange = { tip = it },
+            valueRange = 0f..25f,
+            steps = 24
+        )
     }
 }
 
