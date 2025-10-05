@@ -92,6 +92,16 @@ fun TipCalculatorScreen() {
                 }
             }
         }
+
+        Spacer(Modifier.height(10.dp))
+
+        Text(
+            text = "Итог: %.2f ₽".format(total),
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(Modifier.height(6.dp))
+        Text("Чаевые: %.2f ₽".format(tipAmount))
+        Text("Скидка: %.2f ₽".format(discountAmount))
     }
 }
 
