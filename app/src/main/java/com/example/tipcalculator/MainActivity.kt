@@ -3,45 +3,57 @@ package com.example.tipcalculator
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.tipcalculator.ui.theme.TipCalculatorTheme
+import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-            TipCalculatorTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+            MaterialTheme {
+                TipCalculatorScreen()
             }
         }
     }
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+fun TipCalculatorScreen() {
+    var bill by remember { mutableStateOf("") }
+    var dishes by remember { mutableStateOf("") }
+    var tip by remember { mutableFloatStateOf(0f) }
+
+    val tipPercent = tip.roundToInt()
+
+    val dishesCount = dishes.toIntOrNull() ?: 0
+    val discount = when (dishesCount) {
+        in 1..2 -> 3
+        in 3..5 -> 5
+        in 6..10 -> 7
+        in 11..Int.MAX_VALUE -> 10
+        else -> 0
+    }
+
+    val billValue = bill.toDoubleOrNull() ?: 0.0
+
+    val discountAmount = billValue * discount / 100.0
+    val discountedBill = billValue - discountAmount
+    val tipAmount = discountedBill * tipPercent / 100.0
+    val total = discountedBill + tipAmount
 }
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
-    TipCalculatorTheme {
-        Greeting("Android")
+fun TipCalculatorPreview() {
+    MaterialTheme {
+        TipCalculatorScreen()
     }
 }
